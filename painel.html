@@ -125,6 +125,38 @@ dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:0}
  .demo{font-size:13px}
  aside{padding-bottom:env(safe-area-inset-bottom)}
 }
+/* caixa */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.today{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.today b{font-size:20px}.today span{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tile>button.tp{border:0;background:none;padding:0;text-align:left;display:block}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.tile .tb{padding:8px 10px;display:grid;gap:2px}
+.tile .tb b{font-size:14px;line-height:1.25}.tile .tb span{font-weight:600}
+.tile .szs{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 10px;margin-top:auto}
+.tile .szs button{flex:1 1 40px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;font-size:13px;line-height:1.1}
+.tile .szs button small{display:block;font-size:10px;font-weight:400;color:var(--mute)}
+.tile .szs button:disabled{opacity:.35}
+.tile .szs button:hover:not(:disabled){border-color:var(--accent)}
+.ticket{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.ticket h2{font-size:26px}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tl small{color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:18px}.qty span{min-width:24px;text-align:center;font-weight:600}
+.pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pays button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:14px}
+.pays button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.big{display:flex;justify-content:space-between;align-items:baseline;font-size:28px;font-weight:600}
+.change{display:flex;justify-content:space-between;background:var(--card);border-radius:10px;padding:10px 12px;font-weight:600}
+.posbar{display:none}
+@media(max-width:1000px){.pos{grid-template-columns:1fr}.ticket{position:static}}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .posbar{display:flex;position:fixed;left:0;right:0;bottom:64px;z-index:39;background:var(--accent);color:#fff;align-items:center;justify-content:space-between;padding:12px 18px;border:0;font-weight:600;font-size:16px;width:100%}
+ .posbar.off{display:none}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -133,6 +165,7 @@ dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:0}
 <aside>
   <a class="brand" href="#painel"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M26 10.5A21.5 21.5 0 1 0 26 53.5"/><path d="M20 48V24l12 18 12-18v24"/><path d="M26 10.5c8 2 10 9 6 15"/></svg><span><b id="bName">MAHI</b><small>PAINEL</small></span></a>
   <a class="nv" href="#painel" data-v="painel"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Resumo</a>
+  <a class="nv" href="#caixa" data-v="caixa"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M6 10V5h8v5M15 7h3v3M7 15h4"/></svg>Caixa</a>
   <a class="nv" href="#pedidos" data-v="pedidos"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg>Pedidos<span class="cnt" id="nNew" hidden></span></a>
   <a class="nv" href="#produtos" data-v="produtos"><svg class="i" viewBox="0 0 24 24"><path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3c-1 2-2 3-4 3S9 6 8 4Z"/></svg>Produtos<span class="cnt" id="nLow" hidden></span></a>
   <a class="nv" href="#clientes" data-v="clientes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Clientes</a>
@@ -142,6 +175,7 @@ dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:0}
 <main id="view"></main>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="drawer" id="drawer"></div></div>
+<button class="posbar off" id="posbar" type="button"></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -226,7 +260,7 @@ V.painel=()=>{
  const top=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top[0]?.[1]||1;
  const low=S.items.filter(p=>p.active&&Object.values(p.stock||{}).some(v=>+v<=LOW));
  const c=counts();
- return `<div class="top"><div><h1>Resumo</h1><p>${esc(now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><a class="btn" href="#pedidos" data-new>+ Nova venda</a></div>
+ return `<div class="top"><div><h1>Resumo</h1><p>${esc(now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><a class="btn" href="#caixa">Abrir caixa</a></div>
  ${O.some(o=>o.demo)?`<div class="demo"><span>Os pedidos com números 1001 a 1014 são exemplos para você ver o painel funcionando.</span><button class="btn sm alt" data-cleardemo>Apagar exemplos</button></div>`:''}
  <div class="kpis">
   <div class="card kpi hl"><small>Vendas no mês</small><b>${brl(rev)}</b><span>${month.length} pedido${month.length===1?'':'s'} confirmados</span></div>
@@ -241,7 +275,7 @@ V.painel=()=>{
 let fSt='Todos',fQ='';
 V.pedidos=()=>{
  const list=O.filter(o=>(fSt==='Todos'||o.status===fSt)&&(!fQ||(o.name+' '+o.id+' '+o.phone).toLowerCase().includes(fQ.toLowerCase()))).sort((a,b)=>new Date(b.date)-new Date(a.date));
- return `<div class="top"><div><h1>Pedidos</h1><p>Pedidos enviados pelo catálogo e vendas lançadas no balcão.</p></div><button class="btn" data-new>+ Nova venda</button></div>
+ return `<div class="top"><div><h1>Pedidos</h1><p>Pedidos enviados pelo catálogo e vendas lançadas no balcão.</p></div><a class="btn" href="#caixa">+ Venda no balcão</a></div>
  <div class="filters">${['Todos',...STATUS].map(s=>`<button class="chip" data-st="${s}" aria-pressed="${s===fSt}">${s}${s!=='Todos'?` (${O.filter(o=>o.status===s).length})`:''}</button>`).join('')}<input id="oq" type="search" placeholder="Buscar nome, número ou telefone" value="${esc(fQ)}" aria-label="Buscar pedidos"></div>
  <div class="card" style="padding:6px 12px">${list.length?`<table class="stack"><thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Pagamento</th><th>Status</th></tr></thead><tbody>${list.map(o=>`<tr class="click" data-o="${o.id}" tabindex="0"><td><b>#${o.id}</b></td><td>${esc(fdate(o.date))}</td><td>${esc(o.name||'Sem nome')}<br><small class="note">${esc(o.source||'Catálogo')}</small></td><td>${o.items.reduce((a,i)=>a+i.qty,0)} peça${o.items.reduce((a,i)=>a+i.qty,0)>1?'s':''}</td><td><b>${brl(o.total)}</b></td><td>${esc(o.pay)}</td><td><span class="st ${esc(o.status)}">${esc(o.status)}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nenhum pedido aqui.</p>'}</div>`;
 };
@@ -277,6 +311,80 @@ V.loja=()=>`<div class="top"><div><h1>Loja</h1><p>Dados que aparecem no catálog
   <div class="row"><button class="btn alt" id="bkCopy">Copiar cópia de segurança</button><button class="btn alt" id="bkShow">Restaurar de uma cópia</button></div>
   <div id="bkBox" hidden style="display:grid;gap:8px"><textarea id="bkIn" rows="4" placeholder="Cole aqui a cópia de segurança"></textarea><button class="btn bad" id="bkGo" style="justify-self:start">Restaurar e substituir os dados atuais</button></div>
  </div>`;
+
+/* ===== frente de caixa ===== */
+const PAYS=['Pix','Dinheiro','Cartão de débito','Cartão de crédito'];
+let pos={items:[],disc:'',pay:'Pix',recv:'',name:'',phone:'',q:'',cat:'Todas',done:null};
+const posSub=()=>pos.items.reduce((a,x)=>a+x.price*x.qty,0);
+const posDisc=()=>Math.min(posSub(),Math.max(0,parseFloat(String(pos.disc).replace(',','.'))||0));
+const posTot=()=>Math.round(Math.max(0,posSub()-posDisc())*100)/100;
+const posRecv=()=>parseFloat(String(pos.recv).replace(',','.'))||0;
+const inTicket=(id,s)=>pos.items.filter(x=>x.id===id&&x.opt===s).reduce((a,x)=>a+x.qty,0);
+const left=(p,s)=>s&&p.stock&&s in p.stock?(+p.stock[s]||0)-inTicket(p.id,s):Infinity;
+function todayBox(){
+ const tk=dkey(new Date()),list=O.filter(o=>o.source==='Balcão'&&o.status!=='Cancelado'&&dkey(o.date)===tk),tot=list.reduce((a,o)=>a+o.total,0);
+ const by={};list.forEach(o=>by[o.pay]=(by[o.pay]||0)+o.total);
+ return `<div class="today"><div><span>Caixa de hoje</span><br><b>${brl(tot)}</b> <span>em ${list.length} venda${list.length===1?'':'s'}</span></div>${PAYS.filter(p=>by[p]).map(p=>`<span>${esc(p)}: <b style="font-size:15px;color:var(--ink)">${brl(by[p])}</b></span>`).join('')}</div>`;
+}
+function ticketHtml(){
+ if(pos.done){const o=O.find(x=>x.id===pos.done);if(o)return `<h2>Venda #${o.id} registrada</h2>
+  <div>${o.items.map(it=>`<div class="tl"><div><b>${esc(it.name)}</b><br><small>${it.opt?'Tam. '+esc(it.opt)+' · ':''}${it.qty} × ${brl(it.price)}</small></div><b>${brl(it.price*it.qty)}</b></div>`).join('')}</div>
+  ${o.discount?`<div class="change"><span>Desconto</span><span>− ${brl(o.discount)}</span></div>`:''}
+  <div class="big"><span>Total</span><span>${brl(o.total)}</span></div>
+  <p class="note" style="margin:0">Pagamento: ${esc(o.pay)}${o.recv?` · recebido ${brl(o.recv)} · troco ${brl(o.recv-o.total)}`:''}. Estoque já baixado.</p>
+  ${o.phone?`<a class="btn wa" href="${esc(waTo(o.phone,`Olá${o.name?', '+o.name:''}! Obrigada pela compra na ${S.name}.\n\nVenda #${o.id}\n`+o.items.map(it=>`• ${it.qty}x ${it.name}${it.opt?' ('+it.opt+')':''}: ${brl(it.price*it.qty)}`).join('\n')+(o.discount?`\nDesconto: ${brl(o.discount)}`:'')+`\nTotal: ${brl(o.total)}\nPagamento: ${o.pay}`))}" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>`:''}
+  <button class="btn" data-posnew>Nova venda</button>`}
+ const sub=posSub(),tot=posTot(),r=posRecv();
+ return `<div style="display:flex;justify-content:space-between;align-items:center"><h2>Venda atual</h2>${pos.items.length?'<button class="btn sm alt" data-posclear>Limpar</button>':''}</div>
+ <div id="tLines">${pos.items.length?pos.items.map((x,k)=>`<div class="tl"><div><b>${esc(x.name)}</b><br><small>${x.opt?'Tam. '+esc(x.opt)+' · ':''}${brl(x.price)}</small></div><div style="display:grid;justify-items:end;gap:4px"><b>${brl(x.price*x.qty)}</b><div class="qty"><button data-tq="${k}" data-d="-1" aria-label="Menos">−</button><span>${x.qty}</span><button data-tq="${k}" data-d="1" aria-label="Mais">+</button></div></div></div>`).join(''):'<p class="note">Toque no tamanho de uma peça para adicionar.</p>'}</div>
+ <div class="row"><label>Desconto (R$)<input id="pDisc" type="text" inputmode="decimal" placeholder="0,00" value="${esc(pos.disc)}"></label></div>
+ <div class="big"><span>Total</span><span id="pTot">${brl(tot)}</span></div>
+ <div><div style="font-weight:600;margin-bottom:6px">Pagamento</div><div class="pays">${PAYS.map(p=>`<button data-pay="${esc(p)}" aria-pressed="${p===pos.pay}">${esc(p)}</button>`).join('')}</div></div>
+ ${pos.pay==='Dinheiro'?`<label>Valor recebido (R$)<input id="pRecv" type="text" inputmode="decimal" placeholder="0,00" value="${esc(pos.recv)}"></label><div class="change"><span>Troco</span><span id="pChg">${r>=tot&&r?brl(r-tot):'—'}</span></div>`:''}
+ <div class="row"><label>Cliente (opcional)<input id="pName" type="text" value="${esc(pos.name)}"></label><label>WhatsApp (opcional)<input id="pPhone" type="tel" value="${esc(pos.phone)}"></label></div>
+ <button class="btn" id="pFinish"${pos.items.length?'':' disabled'}>Finalizar venda · <span id="pTot2">${brl(tot)}</span></button>`;
+}
+V.caixa=()=>{
+ const cats=['Todas',...new Set(S.items.map(p=>p.cat))];
+ const list=S.items.filter(p=>(pos.cat==='Todas'||p.cat===pos.cat)&&(!pos.q||p.name.toLowerCase().includes(pos.q.toLowerCase())));
+ return `<div class="top"><div><h1>Frente de caixa</h1><p>Vendas feitas na loja. Cada venda entra como paga e baixa o estoque na hora.</p></div></div>
+ ${todayBox()}
+ <div class="pos"><div>
+  <div class="filters">${cats.map(c=>`<button class="chip" data-pcat="${esc(c)}" aria-pressed="${c===pos.cat}">${esc(c)}</button>`).join('')}<input id="posq" type="search" placeholder="Buscar peça" value="${esc(pos.q)}" aria-label="Buscar peça"></div>
+  <div class="tiles">${list.map(p=>{const sz=sizes(p);return `<div class="tile">${sz.length?`<div class="tp">`:`<button class="tp" data-padd="${esc(p.id)}" data-s="">`}${img(p)?`<img src="${esc(img(p))}" alt="">`:''}<div class="tb"><b>${esc(p.name)}</b><span>${brl(p.price)}</span></div>${sz.length?'</div>':'</button>'}
+   ${sz.length?`<div class="szs">${sz.map(s=>{const l=left(p,s);return `<button data-padd="${esc(p.id)}" data-s="${esc(s)}"${l<=0?' disabled':''} aria-label="Adicionar ${esc(p.name)} tamanho ${esc(s)}">${esc(s)}<small>${l===Infinity?'':l<=0?'esgotado':l+' un.'}</small></button>`}).join('')}</div>`:''}</div>`}).join('')}</div>
+ </div><div class="ticket" id="ticket">${ticketHtml()}</div></div>`;
+};
+function posBar(f){const b=$('posbar');const n=pos.items.reduce((a,x)=>a+x.qty,0);b.classList.toggle('off',f!=='caixa'||!n||!!pos.done);b.innerHTML=`<span>${n} peça${n===1?'':'s'} na venda</span><span>${brl(posTot())} ›</span>`}
+function posRefresh(keep){
+ const tk=$('ticket');if(!tk)return;
+ if(keep){$('pTot').textContent=brl(posTot());$('pTot2').textContent=brl(posTot());if($('pChg')){const r=posRecv(),t=posTot();$('pChg').textContent=r>=t&&r?brl(r-t):'—'}}
+ else{route()}
+ posBar('caixa');
+}
+function posFinish(){
+ if(!pos.items.length)return;
+ if(pos.pay==='Dinheiro'&&posRecv()&&posRecv()<posTot())return toast('Valor recebido menor que o total');
+ const id=Math.max(1000,...O.map(o=>+o.id||0))+1,disc=posDisc();
+ const o={id,date:new Date().toISOString(),name:pos.name.trim(),phone:pos.phone.trim(),ship:'Retirado na loja',addr:'',pay:pos.pay,note:'',items:pos.items.map(x=>({...x})),discount:disc,total:posTot(),recv:pos.pay==='Dinheiro'?posRecv():0,status:'Novo',source:'Balcão',stockApplied:false};
+ O.push(o);setStatus(o,'Pago');
+ pos={items:[],disc:'',pay:pos.pay,recv:'',name:'',phone:'',q:pos.q,cat:pos.cat,done:id};
+ route();badges();toast('Venda #'+id+' registrada');
+ if(innerWidth<=1000)$('ticket').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.padd!=null&&b.dataset.padd){const p=byId(b.dataset.padd),s=b.dataset.s;if(left(p,s)<=0)return toast('Sem estoque nesse tamanho');pos.done=null;const ex=pos.items.find(x=>x.id===p.id&&x.opt===s);ex?ex.qty++:pos.items.push({id:p.id,name:p.name,opt:s,qty:1,price:p.price});posRefresh();toast(p.name+(s?' ('+s+')':'')+' adicionado');return}
+ if(b.dataset.tq){const x=pos.items[+b.dataset.tq],p=byId(x.id);if(+b.dataset.d>0&&left(p,x.opt)<=0)return toast('Sem mais estoque desse tamanho');x.qty+= +b.dataset.d;if(x.qty<1)pos.items.splice(+b.dataset.tq,1);posRefresh();return}
+ if(b.dataset.pay){pos.pay=b.dataset.pay;posRefresh();return}
+ if(b.dataset.pcat){pos.cat=b.dataset.pcat;route();return}
+ if(b.hasAttribute('data-posclear')){pos.items=[];pos.disc='';pos.recv='';posRefresh();return}
+ if(b.hasAttribute('data-posnew')){pos.done=null;route();return}
+ if(b.id==='pFinish'){posFinish();return}
+ if(b.id==='posbar'){$('ticket')?.scrollIntoView({behavior:'smooth'});return}
+});
+document.addEventListener('input',e=>{const m={pDisc:'disc',pRecv:'recv',pName:'name',pPhone:'phone'}[e.target.id];if(m){pos[m]=e.target.value;if(m==='disc'||m==='recv')posRefresh(true)}
+ if(e.target.id==='posq'){pos.q=e.target.value;const at=e.target.selectionStart;route();const n=$('posq');n.focus();n.setSelectionRange(at,at)}});
 
 /* ===== gavetas ===== */
 const open=html=>{$('drawer').innerHTML=html;$('sheet').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('drawer').querySelector('button,input')?.focus(),0)};
@@ -330,7 +438,7 @@ function prodDrawer(id){
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
 /* ===== rotas e eventos ===== */
-function route(){const v=(location.hash.slice(1)||'painel');const f=V[v]?v:'painel';$('view').innerHTML=V[f]();document.querySelectorAll('aside a.nv').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===f));badges();$('bName').textContent=S.logo||S.name}
+function route(){const v=(location.hash.slice(1)||'painel');const f=V[v]?v:'painel';$('view').innerHTML=V[f]();posBar(f);document.querySelectorAll('aside a.nv').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===f));badges();$('bName').textContent=S.logo||S.name}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 addEventListener('storage',e=>{if(e.key===KEY||e.key===KEY+'-orders'){S=load();O=ls.get(KEY+'-orders',[]);if(!$('sheet').classList.contains('open'))route();badges();if(e.key===KEY+'-orders')toast('Pedido novo chegou do catálogo')}});
 document.addEventListener('click',e=>{
